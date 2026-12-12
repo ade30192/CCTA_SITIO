@@ -1,0 +1,278 @@
+/* =====================================================
+   CCTA - PULIDO (12 dic 2026)
+   Ajustes finos de interacción, lectura y celular.
+   Se carga DESPUÉS de los demás estilos. Para deshacer todo,
+   basta con quitar la línea <link ... pulido.css> de cada página.
+   ===================================================== */
+
+:root {
+  /* Curva de salida fuerte: arranca rápido y frena suave */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+
+/* ---------- 1. Aparición al hacer scroll: más corta y más suave ---------- */
+
+.reveal.in {
+  animation-duration: .5s;
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes rv-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 2. Celular: sin efectos de "hover" que se quedan pegados ---------- */
+/* En pantallas táctiles el hover se activa al tocar y no se quita. */
+
+@media (hover: none) {
+  .btn:hover,
+  .more-card:hover,
+  .pastor:hover,
+  .ruta:hover,
+  .qa-ann:hover,
+  .qa-link:hover,
+  .channel:hover,
+  .don-proy:hover,
+  .anx-editar:hover,
+  .nh-steps li:hover,
+  .nh-more:hover .icon,
+  .don-proy:hover .icon,
+  .mb-btn:hover .icon,
+  .mem-foto:hover img,
+  .anx-poster:hover img,
+  .ann-poster:hover img {
+    transform: none;
+  }
+
+  .btn:hover { box-shadow: none; }
+}
+
+a, button, summary, label { -webkit-tap-highlight-color: transparent; }
+
+
+/* ---------- 3. Respuesta al tocar: todo lo que se presiona se hunde un poco ---------- */
+
+.btn {
+  transition: background-color .2s ease, color .2s ease, transform .16s var(--ease-out), box-shadow .2s ease;
+}
+
+.btn:active,
+.qa-link:active,
+.qa-ann:active,
+.channel:active,
+.ruta:active,
+.don-proy:active,
+.more-card:active,
+.event-more:active,
+.lang-switch button:active,
+.social a:active,
+.loc-tab:active,
+.hero .dot:active {
+  transform: scale(.97);
+  transition-duration: .1s;
+}
+
+/* Las tarjetas grandes de reuniones se hunden apenas (más sería brusco) */
+.event-toggle:active { transform: scale(.99); }
+.event-toggle { transition: transform .16s var(--ease-out); }
+
+
+/* ---------- 4. Zonas táctiles más grandes, sin cambiar el diseño ---------- */
+/* Idiomas (34×26 → 34×42) y redes (30×30 → 40×40): el área que responde crece de forma invisible. */
+
+.lang-switch button,
+.social a {
+  position: relative;
+}
+
+.lang-switch button::after {
+  content: "";
+  position: absolute;
+  inset: -8px -1px;
+}
+
+.social a::after {
+  content: "";
+  position: absolute;
+  inset: -5px;  /* 40×40; con el espacio de 10 px entre íconos no se pisan */
+  border-radius: 50%;
+}
+
+
+/* ---------- 5. Lectura: ninguna etiqueta por debajo de ~11,5 px ---------- */
+
+.event-day,
+.event-badge,
+.next-meeting-label,
+.qa-ann-kicker,
+.donation-eyebrow,
+.place {
+  font-size: max(.72rem, 11.5px);
+}
+
+.loc-tab small {
+  font-size: max(.66rem, 10.5px);
+}
+
+.lang-switch button { font-size: .72rem; }
+
+@media (max-width: 760px) {
+  .brand-copy span { font-size: .72rem; }
+  .qa-link span { font-size: .72rem; }
+}
+
+
+/* ---------- 6. Detalles de contenido ---------- */
+
+/* Números "01", "02"… en creencias y sedes: no son pasos, así que no se muestran */
+.faith-grid > article > span,
+.location-number {
+  display: none;
+}
+
+/* Creencias: una sola columna en celulares chicos (en dos se cortaban las palabras) */
+@media (max-width: 560px) {
+  .faith-grid { grid-template-columns: 1fr; }
+  .faith-grid article { padding: 24px; }
+}
+
+/* Texto chico de la tarjeta de Waze: contraste suficiente (antes 4,39:1) */
+.ruta-waze small { color: #42506a; }
+
+
+/* ---------- 7. Que no parezca "hecha por IA" ---------- */
+/* Se quitan los recursos de plantilla que se repiten en cualquier sitio generado:
+   una palabra en dorado cursiva en cada título, etiquetas en MAYÚSCULAS espaciadas
+   encima de cada título y botones/etiquetas todo en mayúsculas.
+   La identidad (azul, dorado, fotos reales) se mantiene. */
+
+/* 7a. Títulos de un solo tono: sin la palabra destacada en cursiva dorada */
+.title em,
+.vision h2 em,
+.title.light em {
+  color: inherit;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+/* 7b. Etiquetas encima de los títulos: si repiten lo que dice el título, se quitan */
+.sec-head > .label,
+.label:has(+ h1),
+.label:has(+ h2),
+.who .label {
+  display: none;
+}
+
+/* Las que quedan (aportan información) pasan a ser un antetítulo sobrio */
+.label {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 7c. Mayúsculas solo donde hacen falta: botones, menú y etiquetas en tipo oración */
+.topbar-inner > span,
+.nav-list > li > a,
+.btn,
+.more,
+.event-day,
+.place,
+.pastor small,
+.address-label,
+.donation-eyebrow,
+.account-type,
+.contact-list small,
+.footer h4,
+.nav-extra-titulo,
+.ann-tag,
+.ann-meta,
+.pastor-role,
+.pastor-btn,
+.next-meeting-label,
+.verse-kicker,
+.verse-ref,
+.event-badge,
+.pv-kicker,
+.vd-dia,
+.vd-tag,
+.qa-ann-kicker,
+.qa-link,
+.loc-tab small,
+.channels-title,
+.channel small,
+.anx-tag,
+.anx-proy-list small {
+  text-transform: none;
+  letter-spacing: .01em;
+}
+
+/* En minúsculas el texto se ve más chico: se compensa un poco */
+.btn,
+.nav-list > li > a { font-size: max(.9rem, 14px); }
+
+.event-day,
+.place,
+.event-badge,
+.next-meeting-label,
+.qa-ann-kicker,
+.donation-eyebrow,
+.account-type,
+.address-label,
+.verse-kicker,
+.channel small,
+.contact-list small,
+.pastor-role,
+.vd-tag,
+.ann-tag,
+.anx-tag { font-size: max(.8rem, 12.5px); }
+
+.qa-link { font-size: .85rem; }
+.loc-tab small { font-size: max(.72rem, 11.5px); }
+.footer h4 { font-size: 1rem; }
+
+/* Títulos del carrusel en tipo oración (UNA CASA PARA… → Una casa para…) */
+.slide-title { text-transform: lowercase; }
+.slide-title::first-letter { text-transform: uppercase; }
+
+/* 7d. Sin cursivas decorativas en Georgia: el mismo tipo de letra del sitio */
+.script,
+.who-kicker,
+.motto,
+.quick-card small {
+  font-family: var(--head);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.script {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  letter-spacing: .01em;
+}
+
+.script::first-letter,
+.who-kicker::first-letter { text-transform: uppercase; }
+
+/* 7e. Ajustes de tamaño tras quitar las mayúsculas */
+.topbar-inner > span { font-size: .8rem; }
+.pastor-btn { font-size: .88rem; }
+.channels-title,
+.verse-ref { font-size: .9rem; }
+
+/* La visión ya no tiene la frase en cursiva: un poco más contenida para leerse de corrido */
+.vision h2 {
+  max-width: 30ch;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .slide-copy .btn { font-size: .88rem; }
+}

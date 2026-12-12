@@ -87,7 +87,6 @@ window.CCTA_TEXTOS = {
  "Planificá tu visita": ["Plan your visit", "Préparez votre visite"],
  "Planificá tu": ["Plan your", "Préparez votre"],
  "visita": ["visit", "visite"],
- "Cómo llegar →": ["Directions →", "Itinéraire →"],
  "Cómo llegar con Waze ↗": ["Directions with Waze ↗", "Itinéraire avec Waze ↗"],
  "Todo lo que necesitás saber para tu primera vez con nosotros: cuándo venir, cómo llegar y qué esperar. Vení tal como sos.": ["Everything you need to know for your first time with us: when to come, how to get here and what to expect. Come just as you are.", "Tout ce qu’il faut savoir pour votre première visite : quand venir, comment venir et à quoi vous attendre. Venez tel que vous êtes."],
  "Tu visita en tres pasos": ["Your visit in three steps", "Votre visite en trois étapes"],
@@ -381,9 +380,9 @@ window.CCTA_TEXTOS = {
   "Next meeting",
   "Prochaine réunion"
  ],
- "Ver horarios →": [
-  "See times →",
-  "Voir les horaires →"
+ "Ver horarios": [
+  "See times",
+  "Voir les horaires"
  ],
  "Ahora": [
   "Now",
@@ -661,10 +660,6 @@ window.CCTA_TEXTOS = {
   "Check the days and times we meet during the week.",
   "Consultez les jours et horaires de nos réunions dans la semaine."
  ],
- "Ver reuniones →": [
-  "See meetings →",
-  "Voir les réunions →"
- ],
  "Consultá cómo llegar": [
   "Find directions",
   "Trouvez comment venir"
@@ -673,9 +668,9 @@ window.CCTA_TEXTOS = {
   "Open the location in Google Maps or find it in Waze.",
   "Ouvrez l’adresse dans Google Maps ou cherchez-la dans Waze."
  ],
- "Ver ubicación →": [
-  "See location →",
-  "Voir l’adresse →"
+ "Ver ubicación": [
+  "See location",
+  "Voir l’adresse"
  ],
  "Escribinos": [
   "Write to us",
@@ -685,9 +680,9 @@ window.CCTA_TEXTOS = {
   "The pastors can help with any questions before you come.",
   "Les pasteurs peuvent répondre à vos questions avant votre venue."
  ],
- "Hablar con un pastor →": [
-  "Talk to a pastor →",
-  "Parler à un pasteur →"
+ "Hablar con un pastor": [
+  "Talk to a pastor",
+  "Parler à un pasteur"
  ],
  "Versículo de la semana": [
   "Verse of the week",

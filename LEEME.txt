@@ -172,3 +172,22 @@ FASE A DE CCTA 2.0 (20 nov 2026)
   Louis Segond 1910) y tiene botón "Compartir versículo" (en celular abre el menú de compartir; en
   computadora copia el texto con el enlace).
 - Se eliminó mejoras.css (no lo usaba ninguna página).
+
+
+PULIDO DE DISEÑO E INTERACCIÓN (12 dic 2026)
+- Archivo nuevo pulido.css, cargado al final en todas las páginas. Para volver al diseño anterior,
+  basta con quitar la línea <link ... pulido.css> de cada página.
+- Para que no parezca "hecho por IA": títulos de un solo tono (sin la palabra en cursiva dorada),
+  se quitaron las etiquetas en MAYÚSCULAS que repetían el título, botones/menú/etiquetas en tipo
+  oración, sin cursivas decorativas en Georgia, sin flechas "→" pegadas a los enlaces y sin los
+  números 01, 02… en creencias y sedes (no son pasos).
+- Celular: los efectos de hover ya no se quedan "pegados" al tocar; todo lo que se presiona se hunde
+  un poco; zonas táctiles más grandes en idiomas y redes; creencias en una columna.
+- Lectura: ninguna etiqueta por debajo de ~11,5 px; contraste del texto chico de Waze corregido.
+- Animaciones de aparición: más cortas (0,5 s), con curva de salida suave y desfase no uniforme.
+- Accesibilidad: botones ES/EN/FR con nombre que incluye el texto visible; enlaces de Waze y Maps
+  en visita.html sin etiqueta que contradiga su texto.
+- Se unificaron las versiones ?v= de styles.css (15), extras.css (31) y extras.js (16) en todas las
+  páginas, y sw.js pasó a 'ccta-v15'.
+- Si se cambian los textos "Ver horarios", "Ver reuniones", "Ver ubicación", "Hablar con un pastor"
+  o "Cómo llegar", recordar que ya no llevan "→" (también en i18n-textos.js).

@@ -289,7 +289,8 @@
     grupos.forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el, i) {
         el.classList.add('reveal');
-        el.style.setProperty('--rv-delay', (i % 4) * 90 + 'ms');
+        // Desfase corto y no uniforme entre tarjetas vecinas (0, 50, 90, 120 ms)
+        el.style.setProperty('--rv-delay', [0, 50, 90, 120][i % 4] + 'ms');
         items.push(el);
       });
     });

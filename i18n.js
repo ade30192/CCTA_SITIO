@@ -98,7 +98,7 @@
 
   if (LANG !== 'es') {
     // Se cargan las traducciones antes de que se dibuje la página (evita ver el español un instante)
-    document.write('<script src="' + BASE + 'i18n-textos.js?v=5"><\/script>');
+    document.write('<script src="' + BASE + 'i18n-textos.js?v=6"><\/script>');
     document.documentElement.classList.add('i18n-cargando');
     setTimeout(function () { document.documentElement.classList.remove('i18n-cargando'); }, 2500);
   }
@@ -159,7 +159,8 @@
       b.type = 'button';
       b.lang = l;
       b.textContent = l.toUpperCase();
-      b.setAttribute('aria-label', ETIQUETAS[l]);
+      // El nombre accesible incluye el texto visible (ES/EN/FR) y el idioma completo
+      b.setAttribute('aria-label', l.toUpperCase() + ', ' + ETIQUETAS[l]);
       b.title = ETIQUETAS[l];
       b.setAttribute('aria-pressed', String(l === LANG));
       b.addEventListener('click', function () {
