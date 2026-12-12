@@ -175,8 +175,7 @@ FASE A DE CCTA 2.0 (20 nov 2026)
 
 
 PULIDO DE DISEÑO E INTERACCIÓN (12 dic 2026)
-- Archivo nuevo pulido.css, cargado al final en todas las páginas. Para volver al diseño anterior,
-  basta con quitar la línea <link ... pulido.css> de cada página.
+- (Este pulido quedó incluido dentro de diseno.css; pulido.css ya no existe.)
 - Para que no parezca "hecho por IA": títulos de un solo tono (sin la palabra en cursiva dorada),
   se quitaron las etiquetas en MAYÚSCULAS que repetían el título, botones/menú/etiquetas en tipo
   oración, sin cursivas decorativas en Georgia, sin flechas "→" pegadas a los enlaces y sin los
@@ -191,3 +190,12 @@ PULIDO DE DISEÑO E INTERACCIÓN (12 dic 2026)
   páginas, y sw.js pasó a 'ccta-v15'.
 - Si se cambian los textos "Ver horarios", "Ver reuniones", "Ver ubicación", "Hablar con un pastor"
   o "Cómo llegar", recordar que ya no llevan "→" (también en i18n-textos.js).
+
+
+REDISEÑO COMPLETO "GOLFO" (12 dic 2026)
+- Archivo nuevo diseno.css (cargado al final en todas las páginas) y la guía DESIGN.md.
+- Color basado en el azul del logo, tipografía Schibsted Grotesk, títulos a la izquierda,
+  reuniones como horario semanal, versículo en un campo azul, pastores en tarjetas claras.
+- index.html: el encabezado y el menú quedan dentro de <div class="site-head"> (una sola franja fija).
+- Para volver al diseño anterior: cambiar la línea <link ... diseno.css> de cada página y la fuente
+  (o restaurar la rama main anterior a este cambio).
