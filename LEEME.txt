@@ -199,3 +199,18 @@ REDISEÑO COMPLETO "GOLFO" (12 dic 2026)
 - index.html: el encabezado y el menú quedan dentro de <div class="site-head"> (una sola franja fija).
 - Para volver al diseño anterior: cambiar la línea <link ... diseno.css> de cada página y la fuente
   (o restaurar la rama main anterior a este cambio).
+
+
+PORTADA NUEVA "RÓTULO Y PIZARRA" (12 dic 2026)
+- index.html se rehízo desde cero con sus propios archivos: inicio.css e inicio.js.
+- Idea: los rótulos pintados de los pueblos y la pizarra de salidas del ferry de Paquera.
+  Colores cobalto, amarillo de rótulo y negro de pizarra; letras Big Shoulders Display (títulos)
+  y Atkinson Hyperlegible Next (texto).
+- Las reuniones están en index.html como filas <li class="board__row event" data-dia data-h data-m>.
+  inicio.js las ordena solas según la hora de Costa Rica, marca la próxima y anima las fichas.
+  Para cambiar un horario: editar data-dia (0 = domingo … 6 = sábado), data-h, data-m y los textos.
+- assets/moments/ son dos efectos de la Taste Skill (licencia MIT incluida): resaltado de palabras
+  en "Quiénes somos" y los capítulos de fotos en "Momentos que atesoramos".
+- Las demás páginas siguen con su marcado, pero diseno.css (v2) les da los mismos colores y letras.
+- Textos nuevos traducidos al final de CCTA_TEXTOS en i18n-textos.js (v7).
+- La portada anterior está en el historial de git (commit b29318c).

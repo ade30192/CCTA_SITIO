@@ -1,33 +1,30 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="place">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071d49">
-  <meta name="description" content="Centro Cristiano Tabernáculo de Adoración (CCTA), iglesia cristiana en Paquera, Puntarenas. Horarios de reuniones, cómo llegar, pastores, anuncios y donaciones.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a48e6">
   <title>Centro Cristiano Tabernáculo de Adoración | Iglesia cristiana en Paquera</title>
+  <meta name="description" content="Centro Cristiano Tabernáculo de Adoración (CCTA), iglesia cristiana en Paquera, Puntarenas. Horarios de reuniones, cómo llegar, pastores, anuncios y donaciones.">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Primera foto del carrusel: se pide de inmediato (es lo primero que se ve) -->
-  <link rel="preload" as="image" href="fotos/hero-1-m.webp?v=1" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="preload" as="image" href="fotos/hero-1.webp?v=1" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
-
-  <!-- Idiomas (español, inglés, francés) -->
+  <link rel="preload" as="image" href="fotos/hero-1-m.webp?v=1" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
 
   <script src="i18n.js?v=11"></script>
+  <link rel="stylesheet" href="inicio.css?v=1">
 
+  <!-- Entrada de la portada y momentos de scroll: se marcan antes de dibujar para que nada parpadee -->
+  <script>window.__momentsManual=true;document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done','mo-safe')},2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js">
+  <link rel="modulepreload" href="assets/moments/lib.js">
 
-  <link rel="stylesheet" href="styles.css?v=15">
-  <link rel="stylesheet" href="extras.css?v=31">
-  <link rel="stylesheet" href="portada.css?v=9">
-  <link rel="stylesheet" href="memorias.css?v=2">
-  <link rel="stylesheet" href="diseno.css?v=1">
-
-  <!-- Ícono de pestaña y vista previa al compartir -->
   <link rel="canonical" href="https://ade30192.github.io/CCTA_SITIO/">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -47,7 +44,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logo del Centro Cristiano Tabernáculo de Adoración, Paquera">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image:alt" content="Logo del Centro Cristiano Tabernáculo de Adoración, Paquera">
   <!-- Datos estructurados para buscadores (solo información publicada en este sitio) -->
   <script type="application/ld+json">
 {
@@ -84,7 +80,6 @@
   }
   </script>
 </head>
-
 <body>
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -107,1120 +102,428 @@
     <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
   </svg>
 
-  <!-- BARRA SUPERIOR -->
-  <div class="topbar" role="complementary" aria-label="Redes sociales">
-    <div class="container topbar-inner">
-      <span>La iglesia para la familia</span>
-
-      <a class="topbar-app" href="#" data-instalar hidden><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></svg><span>Instalar la app</span></a>
-
-      <div class="social">
-        <a href="https://www.facebook.com/share/1DuQMBURgQ/"
-           target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></a>
-
-        <a href="https://www.instagram.com/tabernaculodeadoracion1?cplk=bXNycDRzZTFvM3R6"
-           target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></a>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ENCABEZADO + MENÚ (una sola franja que acompaña al bajar) -->
-  <div class="site-head">
-  <header class="masthead">
-    <div class="container masthead-inner">
-
-      <a class="brand" href="#inicio" aria-label="Centro Cristiano Tabernáculo de Adoración, ir al inicio">
-        <img src="logo-iglesia.jpg"
-             alt="Logo del Centro Cristiano Tabernáculo de Adoración"
-             class="brand-logo" width="384" height="384">
-
-        <span class="brand-copy">
-          <strong>Centro Cristiano</strong>
-          <span>Tabernáculo de Adoración</span>
-        </span>
+  <!-- ENCABEZADO -->
+  <header class="nav" id="nav" role="banner">
+    <div class="wrap nav__in">
+      <a class="nav__brand" href="#inicio" aria-label="Centro Cristiano Tabernáculo de Adoración, ir al inicio">
+        <img src="logo-iglesia.jpg" alt="" width="384" height="384">
+        <span><b>Tabernáculo</b> de Adoración</span>
       </a>
 
-      <div class="info-blocks">
+      <nav class="nav__links" aria-label="Menú principal">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="#agenda">Reuniones</a>
+        <a href="anuncios.html">Anuncios</a>
+        <a href="memorias.html">Memorias</a>
+        <a href="#donaciones">Donaciones</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
 
-        <div class="info">
-          <span class="info-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg></span>
-          <p>
-            Paquera, Puntarenas<br>
-            <a href="#ubicaciones">Ver ubicaciones</a>
-          </p>
+      <div class="nav__tools topbar-inner">
+        <div class="social">
+          <a href="https://www.facebook.com/share/1DuQMBURgQ/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></a>
+          <a href="https://www.instagram.com/tabernaculodeadoracion1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></a>
         </div>
-
-        <div class="info">
-          <span class="info-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></span>
-          <p>
-            Reuniones principales<br>
-            <a href="#agenda" id="header-horario">Sábados 7:00 p. m. · Domingos 10:00 a. m.</a>
-          </p>
-        </div>
-
-        <div class="info">
-          <span class="info-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span>
-          <p>
-            Escribinos por<br>
-            <a href="mailto:tabernaculodeadoracion1952@gmail.com">Correo electrónico</a>
-          </p>
-        </div>
-
       </div>
 
-      <button class="menu-toggle"
-              type="button"
-              aria-label="Abrir menú"
-              aria-expanded="false"
-              aria-controls="main-nav">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <a class="btn btn--sun nav__cta" href="visita.html">Planificá tu visita</a>
 
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-
-  <!-- MENÚ DE NAVEGACIÓN -->
-  <nav id="main-nav" class="mainnav" aria-label="Menú principal">
-    <ul class="container nav-list">
-
-      <li><a href="#inicio">Inicio</a></li>
-
-      <li class="has-sub">
-        <a href="#nosotros" class="sub-toggle" aria-haspopup="true" aria-expanded="false">
-          Nosotros <span>▾</span>
-        </a>
-
-        <ul class="sub">
-          <li><a href="#nosotros">Quiénes somos</a></li>
-          <li><a href="nosotros.html">Historia y creencias</a></li>
-          <li><a href="#pastores">Nuestros pastores</a></li>
-        </ul>
-      </li>
-
-      <li><a href="#agenda">Reuniones</a></li>
-      <li><a href="anuncios.html">Anuncios</a></li>
-      <li><a href="memorias.html">Memorias</a></li>
-      <li><a href="#ubicaciones">Ubicaciones</a></li>
-      <li><a href="#donaciones">Donaciones</a></li>
-      <li><a href="#contacto" class="accent">Contacto</a></li>
-
-    </ul>
-
-    <!-- Solo en celular: lo que estaba en la barra superior vive aquí, dentro del menú -->
-    <div class="nav-extra">
-      <div class="nav-extra-fila">
-        <span class="nav-extra-titulo">Idioma</span>
-        <div class="nav-lang"></div>
-      </div>
-
-      <a class="nav-app" href="#" data-instalar hidden><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></svg><span>Instalar la app</span></a>
-
-      <div class="nav-extra-fila">
-        <span class="nav-extra-titulo">Seguinos</span>
-        <div class="social nav-social">
-          <a href="https://www.facebook.com/share/1DuQMBURgQ/"
-             target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></a>
-          <a href="https://www.instagram.com/tabernaculodeadoracion1?cplk=bXNycDRzZTFvM3R6"
-             target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></a>
-        </div>
-      </div>
+  <!-- MENÚ DEL CELULAR (pantalla completa) -->
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__links" aria-label="Menú">
+      <a href="nosotros.html">Nosotros</a>
+      <a href="#agenda">Reuniones</a>
+      <a href="anuncios.html">Anuncios</a>
+      <a href="memorias.html">Memorias</a>
+      <a href="#donaciones">Donaciones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="menu__foot">
+      <div class="nav-lang"></div>
+      <a class="btn btn--sun" href="visita.html">Planificá tu visita</a>
     </div>
-  </nav>
   </div>
 
 
   <main id="contenido">
 
-    <!-- CARRUSEL PRINCIPAL -->
-    <section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Presentación de la iglesia">
-
-      <h1 class="sr-only">Centro Cristiano Tabernáculo de Adoración · Paquera, Puntarenas</h1>
-
-      <div class="slide active slide-1">
-
-        <div class="container slide-copy">
-          <span class="script">te esperamos</span>
-          <h2 class="slide-title">UNA CASA PARA<br>TODA LA FAMILIA</h2>
-          <a class="btn btn-gold" href="visita.html">Quiero visitarlos</a>
+    <!-- 1 · PORTADA -->
+    <section class="hero" id="inicio" data-enter aria-labelledby="hero-h">
+      <div class="hero__field">
+        <div class="hero__copy">
+          <p class="hero__where"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Paquera, Puntarenas</p>
+          <h1 id="hero-h" class="hero__title">
+            <span class="ln"><span>Una casa para</span></span>
+            <span class="ln"><span>toda la familia</span></span>
+          </h1>
+          <p class="hero__lead">Centro Cristiano Tabernáculo de Adoración. Nos reunimos los sábados a las 7:00 p. m. y los domingos a las 10:00 a. m. en la nueva sede.</p>
+          <div class="hero__actions">
+            <a class="btn btn--sun" href="visita.html">Planificá tu visita</a>
+            <a class="btn btn--line-light" href="https://waze.com/ul?ll=9.8129891,-84.9365265&amp;navigate=yes" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nav"/></svg>Cómo llegar con Waze
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="slide slide-2">
+      <figure class="hero__photo">
+        <picture>
+          <source type="image/webp" media="(max-width: 760px)" srcset="fotos/hero-1-m.webp?v=1">
+          <source type="image/webp" srcset="fotos/hero-1.webp?v=1">
+          <img src="fotos/hero-1.jpg?v=3" alt="La congregación de pie durante la adoración en el templo de la nueva sede" width="1920" height="1440" fetchpriority="high">
+        </picture>
+      </figure>
 
-        <div class="container slide-copy">
-          <span class="script">dios tiene un lugar</span>
-          <h2 class="slide-title">PARA VOS<br>TAMBIÉN</h2>
-          <a class="btn btn-gold" href="#agenda">Ver reuniones</a>
-        </div>
-      </div>
-
-      <div class="slide slide-3">
-
-        <div class="container slide-copy">
-          <span class="script">creciendo juntos</span>
-          <h2 class="slide-title">EN FE, AMOR<br>Y SERVICIO</h2>
-          <a class="btn btn-gold" href="#contacto">Contactanos</a>
-        </div>
-      </div>
-
-      <div class="slide slide-4">
-
-        <div class="container slide-copy">
-          <span class="script">juntos en su presencia</span>
-          <h2 class="slide-title">UN PUEBLO<br>QUE ADORA</h2>
-          <a class="btn btn-gold" href="memorias.html">Ver galería</a>
-        </div>
-      </div>
-
-      <div class="slide slide-5">
-
-        <div class="container slide-copy">
-          <span class="script">somos familia</span>
-          <h2 class="slide-title">UNIDOS EN<br>SU AMOR</h2>
-          <a class="btn btn-gold" href="memorias.html#mujeres">Ver más fotos</a>
-        </div>
-      </div>
-
-      <button class="arrow prev" type="button" aria-label="Diapositiva anterior">‹</button>
-      <button class="arrow next" type="button" aria-label="Diapositiva siguiente">›</button>
-
-      <div class="dots" role="group" aria-label="Elegir diapositiva">
-        <button class="dot active" type="button" aria-label="Diapositiva 1 de 5" aria-pressed="true"></button>
-        <button class="dot" type="button" aria-label="Diapositiva 2 de 5" aria-pressed="false"></button>
-        <button class="dot" type="button" aria-label="Diapositiva 3 de 5" aria-pressed="false"></button>
-        <button class="dot" type="button" aria-label="Diapositiva 4 de 5" aria-pressed="false"></button>
-        <button class="dot" type="button" aria-label="Diapositiva 5 de 5" aria-pressed="false"></button>
-      </div>
-
+      <!-- Pizarra de la próxima reunión (se completa con inicio.js) -->
+      <a class="hero__board" href="#agenda">
+        <span class="hb__label">Próxima reunión</span>
+        <span class="hb__flaps flaps" data-flap id="hb-flaps">Culto congregacional</span>
+        <span class="hb__when flaps" data-flap id="hb-when">Sábado 7:00 p. m.</span>
+        <span class="hb__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </a>
     </section>
 
 
-    <!-- PRÓXIMA REUNIÓN (se completa con extras.js) -->
-    <div class="next-meeting" id="next-meeting" hidden>
-      <div class="container next-meeting-inner">
-        <span class="next-meeting-label">Próxima reunión</span>
-        <span class="next-meeting-text" id="next-meeting-text"></span>
-        <a class="next-meeting-link" href="#agenda">Ver horarios</a>
-        <a class="next-meeting-link" href="https://waze.com/ul?ll=9.8129891,-84.9365265&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Cómo llegar con Waze ↗</a>
+    <!-- 2 · QUIÉNES SOMOS (frase que se ilumina al bajar) -->
+    <section class="statement" id="nosotros" data-moment="word-highlight">
+      <div class="wrap">
+        <h2 class="t-label">Quiénes somos</h2>
+        <div class="mo-wh__text" role="group">Somos una congregación de Paquera que vive su fe en familia. Queremos que niños, jóvenes, matrimonios y adultos mayores encuentren aquí un lugar para <strong>adorar a Dios, crecer en su Palabra y servir con amor.</strong></div>
+        <div class="statement__foot">
+          <div class="strip">
+            <figure><img src="fotos/memorias/alabanza-1.webp" alt="Un joven canta con el micrófono en alto frente a la cortina del templo" width="900" height="1200" loading="lazy"></figure>
+            <figure><img src="fotos/memorias/palabra-2.webp" alt="Un predicador comparte el mensaje desde la plataforma" width="900" height="1200" loading="lazy"></figure>
+            <figure><img src="fotos/memorias/alabanza-3.webp" alt="Una hermana canta con su guitarra en la plataforma" width="900" height="1200" loading="lazy"></figure>
+            <figure><img src="fotos/memorias/mujeres-5.webp" alt="Un matrimonio de la iglesia sonríe en una celebración" width="900" height="1200" loading="lazy"></figure>
+          </div>
+          <div class="statement__links">
+            <a class="link" href="nosotros.html#fe">Lo que creemos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link" href="nosotros.html#historia">Nuestra historia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 3 · REUNIONES: la pizarra de salidas -->
+    <section class="visit" id="agenda" aria-labelledby="agenda-h">
+      <div class="wrap">
+        <div class="visit__head">
+          <h2 id="agenda-h" class="t-h2">Nuestras reuniones</h2>
+          <p>Todas estas actividades se realizan en la nueva sede de la iglesia, en Paquera, Puntarenas. Estos son los horarios habituales; cualquier cambio se anunciará en nuestros canales oficiales.</p>
+        </div>
+
+        <div class="board">
+          <div class="board__top" aria-hidden="true">
+            <span>Día</span>
+            <span>Hora</span>
+            <span>Reunión</span>
+            <span class="board__state-h">Estado</span>
+          </div>
+          <ol class="board__rows" id="board-rows" aria-label="Horario semanal">
+            <li class="board__row event" data-dia="6" data-h="19" data-m="0">
+              <span class="event-day flaps" data-flap>Sábado</span>
+              <span class="time flaps" data-flap>7:00 p. m.</span>
+              <span class="board__name"><span class="event-title flaps" data-flap>Culto congregacional</span><small>Culto principal</small></span>
+              <span class="board__state"></span>
+            </li>
+            <li class="board__row event" data-dia="0" data-h="10" data-m="0">
+              <span class="event-day flaps" data-flap>Domingo</span>
+              <span class="time flaps" data-flap>10:00 a. m.</span>
+              <span class="board__name"><span class="event-title flaps" data-flap>Culto dominical</span><small>Nos reunimos para compartir la Palabra, orar y fortalecer nuestra fe en comunidad.</small></span>
+              <span class="board__state"></span>
+            </li>
+            <li class="board__row event" data-dia="2" data-h="9" data-m="30">
+              <span class="event-day flaps" data-flap>Martes</span>
+              <span class="time flaps" data-flap>9:30 a. m.</span>
+              <span class="board__name"><span class="event-title flaps" data-flap>Ayuno congregacional</span><small>Un espacio de oración y búsqueda de Dios.</small></span>
+              <span class="board__state"></span>
+            </li>
+            <li class="board__row event" data-dia="4" data-h="11" data-m="0">
+              <span class="event-day flaps" data-flap>Jueves</span>
+              <span class="time flaps" data-flap>11:00 a. m.</span>
+              <span class="board__name"><span class="event-title flaps" data-flap>Red de adulto mayor</span><small>Encuentro y compañerismo para nuestros adultos mayores.</small></span>
+              <span class="board__state"></span>
+            </li>
+            <li class="board__row event" data-dia="5" data-h="19" data-m="0">
+              <span class="event-day flaps" data-flap>Viernes</span>
+              <span class="time flaps" data-flap>7:00 p. m.</span>
+              <span class="board__name"><span class="event-title flaps" data-flap>Red de jóvenes</span><small>Un tiempo para compartir, aprender y crecer juntos.</small></span>
+              <span class="board__state"></span>
+            </li>
+          </ol>
+          <p class="board__foot">¿Buscás cambios de última hora? <a href="https://www.facebook.com/share/1DuQMBURgQ/" target="_blank" rel="noopener noreferrer">Revisá nuestro Facebook</a></p>
+        </div>
+
+        <div class="visit__place">
+          <p class="type-moment"><a href="https://maps.app.goo.gl/1FFF9h1yUEk9TKFH7" target="_blank" rel="noopener noreferrer">Paquera, Puntarenas</a></p>
+          <div class="visit__actions">
+            <a class="btn btn--blue" href="https://waze.com/ul?ll=9.8129891,-84.9365265&amp;navigate=yes" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nav"/></svg>Ir con Waze</a>
+            <a class="btn btn--line" href="https://maps.app.goo.gl/1FFF9h1yUEk9TKFH7" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4 · LA VIDA EN EL TABERNÁCULO (capítulos de fotos) -->
+    <section class="chapters" data-moment="photo-chapters" aria-labelledby="vida-h">
+      <div class="wrap mo-ph">
+        <div class="mo-ph__head">
+          <h2 id="vida-h" class="t-h2">Momentos que atesoramos</h2>
+          <p>Cultos, alabanza, encuentros y una familia que crece unida. Así se vive la fe en el Tabernáculo.</p>
+        </div>
+        <ol class="mo-ph__list">
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="fotos/culto-1.jpg?v=3" alt="La congregación adora frente a la pantalla con la letra del canto" width="1280" height="960" loading="lazy"></figure>
+            <h3>Adoración</h3>
+            <p>Momentos en su presencia, con las manos en alto y el corazón abierto.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="fotos/memorias/encuentros-1.jpg" alt="El templo lleno durante un gran encuentro de la iglesia" width="1200" height="900" loading="lazy"></figure>
+            <h3>Grandes encuentros</h3>
+            <p>Noches en que nos reunimos muchos para buscar a Dios.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="fotos/memorias/palabra-4.jpg" alt="Un predicador comparte el mensaje en la plataforma, junto a las banderas" width="1200" height="900" loading="lazy"></figure>
+            <h3>La Palabra</h3>
+            <p>Mensajes que edifican, animan y transforman.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="fotos/jovenes-1.jpg?v=3" alt="La red de jóvenes de pie en la orilla del mar en Paquera" width="1400" height="1031" loading="lazy"></figure>
+            <h3>Red de jóvenes</h3>
+            <p>Un tiempo para compartir, aprender y crecer juntos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Rótulo pintado que corre -->
+    <div class="sign" aria-hidden="true">
+      <div class="sign__track">
+        <span>Te esperamos</span><i></i><span>Sábados 7:00 p. m.</span><i></i><span>Domingos 10:00 a. m.</span><i></i><span>Paquera, Puntarenas</span><i></i>
+        <span>Te esperamos</span><i></i><span>Sábados 7:00 p. m.</span><i></i><span>Domingos 10:00 a. m.</span><i></i><span>Paquera, Puntarenas</span><i></i>
       </div>
     </div>
 
 
-    <!-- ACCESOS RÁPIDOS (la tarjeta de anuncios se completa con portada.js desde anuncios.json) -->
-    <section class="qa-section" aria-label="Accesos rápidos">
-      <div class="container qa-inner">
-
-        <a class="qa-ann" id="qa-anuncios" href="anuncios.html">
-          <span class="qa-ann-media" aria-hidden="true">
-            <svg class="icon qa-ann-icon"><use href="#i-megaphone"/></svg>
-            <img id="qa-ann-img" alt="" hidden>
-          </span>
-
-          <span class="qa-ann-body">
-            <small class="qa-ann-kicker">
-              Anuncios <i id="qa-ann-count" hidden></i>
-              <b id="qa-ann-tag" hidden></b>
-            </small>
-            <strong id="qa-ann-title">Anuncios y próximos eventos</strong>
-            <em id="qa-ann-date">Enterate de todo lo que viene en la iglesia</em>
-          </span>
-
-          <span class="qa-ann-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </a>
-
-        <a class="qa-link" href="#agenda">
-          <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-          <span>Reuniones</span>
-        </a>
-
-        <a class="qa-link" href="#ubicaciones">
-          <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-          <span>Cómo llegar</span>
-        </a>
-
-        <a class="qa-link" href="#donaciones">
-          <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
-          <span>Donar</span>
-        </a>
-
-      </div>
-    </section>
-
-
-    <!-- QUIÉNES SOMOS (visión + presentación) -->
-    <section class="vision who" id="nosotros">
-      <div class="container vision-inner">
-
-        <span class="label">Quiénes somos</span>
-
-        <p class="who-kicker">Nuestra visión</p>
-
-        <h2>
-          Ser una iglesia para la familia:
-          <em>adorar a Dios, crecer en su Palabra y servir con amor.</em>
-        </h2>
-
-        <p class="who-text">
-          Somos el Centro Cristiano Tabernáculo de Adoración, una congregación de Paquera, Puntarenas, que vive su fe en familia. Nuestro deseo es que niños, jóvenes, matrimonios y adultos mayores encuentren un lugar donde adorar, crecer en la Palabra y servir a los demás. Aquí cada persona es bienvenida.
-        </p>
-
-        <ul class="who-pills" aria-label="Para quién es nuestra iglesia">
-          <li>Niños</li>
-          <li>Jóvenes</li>
-          <li>Matrimonios</li>
-          <li>Adultos mayores</li>
-        </ul>
-
-        <div class="who-actions">
-          <a class="btn btn-gold" href="nosotros.html#fe">Lo que creemos</a>
-          <a class="btn btn-outline-light" href="nosotros.html#historia">Nuestra historia</a>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- AGENDA SEMANAL -->
-    <section class="section agenda" id="agenda">
-      <div class="container">
-
-        <header class="sec-head">
-          <span class="label dark">Reuniones</span>
-          <h2 class="title center">Nuestras <em>reuniones</em></h2>
-
-          <p class="sub-note">
-            Todas estas actividades se realizan en la nueva sede de la iglesia, en Paquera, Puntarenas. Estos son los horarios habituales; cualquier cambio se anunciará en nuestros canales oficiales.
-          </p>
-        </header>
-
-        <div class="agenda-grid">
-
-          <!-- SÁBADO · CULTO PRINCIPAL (va primero y a todo el ancho) -->
-          <article class="event featured event-principal">
-            <button class="event-toggle" type="button"
-                    aria-expanded="false" aria-controls="fotos-culto">
-
-              <span class="event-day">Sábado</span>
-
-              <span class="event-body">
-                <span class="time">7:00 p. m.</span>
-                <span class="event-badge">Culto principal</span>
-                <span class="event-title">Culto congregacional</span>
-                <span class="event-desc">Nos reunimos como iglesia para adorar y compartir la fe.</span>
-                <span class="place">Nueva sede · Paquera</span>
-                <span class="event-more">Ver fotos <i>+</i></span>
-              </span>
-
-            </button>
-
-            <div class="event-panel" id="fotos-culto">
-              <div class="event-panel-inner">
-                <div class="event-photos">
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/culto-1.webp 360w, fotos/media/culto-1.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/culto-1.jpg?v=1"
-                         srcset="fotos/mini/culto-1.jpg 360w, fotos/media/culto-1.jpg?v=1 800w, fotos/culto-1.jpg?v=3 1280w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1280" height="960" decoding="async" alt="Culto congregacional, fotografía 1" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 1</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/culto-2.webp 360w, fotos/media/culto-2.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/culto-2.jpg?v=1"
-                         srcset="fotos/mini/culto-2.jpg 360w, fotos/media/culto-2.jpg?v=1 800w, fotos/culto-2.jpg?v=3 1280w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1280" height="960" decoding="async" alt="Culto congregacional, fotografía 2" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 2</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/culto-3.webp 270w, fotos/media/culto-3.webp?v=1 600w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/culto-3.jpg?v=1"
-                         srcset="fotos/mini/culto-3.jpg 270w, fotos/media/culto-3.jpg?v=1 600w, fotos/culto-3.jpg?v=3 1200w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1200" height="1600" decoding="async" alt="Culto congregacional, fotografía 3" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 3</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/culto-4.webp 360w, fotos/media/culto-4.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/culto-4.jpg?v=1"
-                         srcset="fotos/mini/culto-4.jpg 360w, fotos/media/culto-4.jpg?v=1 800w, fotos/culto-4.jpg?v=3 1600w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1600" height="1200" decoding="async" alt="Culto congregacional, fotografía 4" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 4</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/culto-5.webp 360w, fotos/media/culto-5.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/culto-5.jpg?v=1"
-                         srcset="fotos/mini/culto-5.jpg 360w, fotos/media/culto-5.jpg?v=1 800w, fotos/culto-5.jpg?v=3 1280w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1280" height="960" decoding="async" alt="Culto congregacional, fotografía 5" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 5</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/culto-6.webp 360w, fotos/media/culto-6.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/culto-6.jpg?v=1"
-                         srcset="fotos/mini/culto-6.jpg 360w, fotos/media/culto-6.jpg?v=1 800w, fotos/culto-6.jpg?v=3 1600w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1600" height="1200" decoding="async" alt="Culto congregacional, fotografía 6" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 6</span>
-                  </figure>
-
-                </div>
-              </div>
-            </div>
-          </article>
-
-
-          <!-- MARTES -->
-          <article class="event">
-            <button class="event-toggle" type="button"
-                    aria-expanded="false" aria-controls="fotos-ayuno">
-
-              <span class="event-day">Martes</span>
-
-              <span class="event-body">
-                <span class="time">9:30 a. m.</span>
-                <span class="event-title">Ayuno congregacional</span>
-                <span class="event-desc">Un espacio de oración y búsqueda de Dios.</span>
-                <span class="place">Nueva sede · Paquera</span>
-                <span class="event-more">Ver fotos <i>+</i></span>
-              </span>
-
-            </button>
-
-            <div class="event-panel" id="fotos-ayuno">
-              <div class="event-panel-inner">
-                <div class="event-photos">
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/ayuno-1.webp 360w, fotos/media/ayuno-1.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/ayuno-1.jpg?v=1"
-                         srcset="fotos/mini/ayuno-1.jpg 360w, fotos/media/ayuno-1.jpg?v=1 800w, fotos/ayuno-1.jpg?v=3 1280w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1280" height="960" decoding="async" alt="Ayuno congregacional, fotografía 1" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 1</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/ayuno-2.webp 360w, fotos/media/ayuno-2.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/ayuno-2.jpg?v=1"
-                         srcset="fotos/mini/ayuno-2.jpg 360w, fotos/media/ayuno-2.jpg?v=1 800w, fotos/ayuno-2.jpg?v=3 1280w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1280" height="960" decoding="async" alt="Ayuno congregacional, fotografía 2" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 2</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/ayuno-3.webp 360w, fotos/media/ayuno-3.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/ayuno-3.jpg?v=1"
-                         srcset="fotos/mini/ayuno-3.jpg 360w, fotos/media/ayuno-3.jpg?v=1 800w, fotos/ayuno-3.jpg?v=3 1280w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1280" height="960" decoding="async" alt="Ayuno congregacional, fotografía 3" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 3</span>
-                  </figure>
-
-                </div>
-              </div>
-            </div>
-          </article>
-
-
-          <!-- JUEVES -->
-          <article class="event">
-            <button class="event-toggle" type="button"
-                    aria-expanded="false" aria-controls="fotos-adulto-mayor">
-
-              <span class="event-day">Jueves</span>
-
-              <span class="event-body">
-                <span class="time">11:00 a. m.</span>
-                <span class="event-title">Red de adulto mayor</span>
-                <span class="event-desc">Encuentro y compañerismo para nuestros adultos mayores.</span>
-                <span class="place">Nueva sede · Paquera</span>
-                <span class="event-more">Ver fotos <i>+</i></span>
-              </span>
-
-            </button>
-
-            <div class="event-panel" id="fotos-adulto-mayor">
-              <div class="event-panel-inner">
-                <div class="event-photos">
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/adulto-mayor-1.webp 360w, fotos/media/adulto-mayor-1.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/adulto-mayor-1.jpg?v=1"
-                         srcset="fotos/mini/adulto-mayor-1.jpg 360w, fotos/media/adulto-mayor-1.jpg?v=1 800w, fotos/adulto-mayor-1.jpg?v=3 1400w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1400" height="1050" decoding="async" alt="Red de adulto mayor, fotografía 1" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 1</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/adulto-mayor-2.webp 270w, fotos/media/adulto-mayor-2.webp?v=1 600w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/adulto-mayor-2.jpg?v=1"
-                         srcset="fotos/mini/adulto-mayor-2.jpg 270w, fotos/media/adulto-mayor-2.jpg?v=1 600w, fotos/adulto-mayor-2.jpg?v=3 1050w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1050" height="1400" decoding="async" alt="Red de adulto mayor, fotografía 2" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 2</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/adulto-mayor-3.webp 270w, fotos/media/adulto-mayor-3.webp?v=1 600w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/adulto-mayor-3.jpg?v=1"
-                         srcset="fotos/mini/adulto-mayor-3.jpg 270w, fotos/media/adulto-mayor-3.jpg?v=1 600w, fotos/adulto-mayor-3.jpg?v=3 1050w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1050" height="1400" decoding="async" alt="Red de adulto mayor, fotografía 3" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 3</span>
-                  </figure>
-
-                </div>
-              </div>
-            </div>
-          </article>
-
-
-          <!-- VIERNES -->
-          <article class="event">
-            <button class="event-toggle" type="button"
-                    aria-expanded="false" aria-controls="fotos-jovenes">
-
-              <span class="event-day">Viernes</span>
-
-              <span class="event-body">
-                <span class="time">7:00 p. m.</span>
-                <span class="event-title">Red de jóvenes</span>
-                <span class="event-desc">Un tiempo para compartir, aprender y crecer juntos.</span>
-                <span class="place">Nueva sede · Paquera</span>
-                <span class="event-more">Ver fotos <i>+</i></span>
-              </span>
-
-            </button>
-
-            <div class="event-panel" id="fotos-jovenes">
-              <div class="event-panel-inner">
-                <div class="event-photos">
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/jovenes-1.webp 360w, fotos/media/jovenes-1.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/jovenes-1.jpg?v=1"
-                         srcset="fotos/mini/jovenes-1.jpg 360w, fotos/media/jovenes-1.jpg?v=1 800w, fotos/jovenes-1.jpg?v=3 1400w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1400" height="1031" decoding="async" alt="Red de jóvenes, fotografía 1" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 1</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/jovenes-2.webp 270w, fotos/media/jovenes-2.webp?v=1 600w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/jovenes-2.jpg?v=1"
-                         srcset="fotos/mini/jovenes-2.jpg 270w, fotos/media/jovenes-2.jpg?v=1 600w, fotos/jovenes-2.jpg?v=3 1050w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1050" height="1400" decoding="async" alt="Red de jóvenes, fotografía 2" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 2</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/jovenes-3.webp 360w, fotos/media/jovenes-3.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/jovenes-3.jpg?v=1"
-                         srcset="fotos/mini/jovenes-3.jpg 360w, fotos/media/jovenes-3.jpg?v=1 800w, fotos/jovenes-3.jpg?v=3 1400w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1400" height="1050" decoding="async" alt="Red de jóvenes, fotografía 3" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 3</span>
-                  </figure>
-
-                </div>
-              </div>
-            </div>
-          </article>
-
-
-          <!-- DOMINGO -->
-          <article class="event">
-            <button class="event-toggle" type="button"
-                    aria-expanded="false" aria-controls="fotos-domingo">
-
-              <span class="event-day">Domingo</span>
-
-              <span class="event-body">
-                <span class="time">10:00 a. m.</span>
-                <span class="event-title">Culto dominical</span>
-                <span class="event-desc">Nos reunimos para compartir la Palabra, orar y fortalecer nuestra fe en comunidad.</span>
-                <span class="place">Nueva sede · Paquera</span>
-                <span class="event-more">Ver fotos <i>+</i></span>
-              </span>
-
-            </button>
-
-            <div class="event-panel" id="fotos-domingo">
-              <div class="event-panel-inner">
-                <div class="event-photos">
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/domingo-1.webp 270w, fotos/media/domingo-1.webp?v=1 600w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/domingo-1.jpg?v=1"
-                         srcset="fotos/mini/domingo-1.jpg 270w, fotos/media/domingo-1.jpg?v=1 600w, fotos/domingo-1.jpg?v=3 1050w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1050" height="1400" decoding="async" alt="Culto dominical, fotografía 1" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 1</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/domingo-2.webp 270w, fotos/media/domingo-2.webp?v=1 600w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/domingo-2.jpg?v=1"
-                         srcset="fotos/mini/domingo-2.jpg 270w, fotos/media/domingo-2.jpg?v=1 600w, fotos/domingo-2.jpg?v=3 1050w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1050" height="1400" decoding="async" alt="Culto dominical, fotografía 2" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 2</span>
-                  </figure>
-
-                  <figure class="event-photo">
-                    <picture>
-                      <source type="image/webp" srcset="fotos/mini/domingo-3.webp 360w, fotos/media/domingo-3.webp?v=1 800w"
-                              sizes="(max-width: 900px) 45vw, 370px">
-                      <img src="fotos/media/domingo-3.jpg?v=1"
-                         srcset="fotos/mini/domingo-3.jpg 360w, fotos/media/domingo-3.jpg?v=1 800w, fotos/domingo-3.jpg?v=3 1400w"
-                         sizes="(max-width: 900px) 45vw, 370px"
-                         width="1400" height="1050" decoding="async" alt="Culto dominical, fotografía 3" loading="lazy">
-                    </picture>
-                    <span class="event-photo-empty">Foto 3</span>
-                  </figure>
-
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <p class="center-note">
-          ¿Buscás cambios de última hora?
-          <a href="https://www.facebook.com/share/1DuQMBURgQ/"
-             target="_blank" rel="noopener noreferrer">
-            Revisá nuestro Facebook ↗
-          </a>
-        </p>
-
-      </div>
-    </section>
-
-
-    <!-- MEMORIAS (solo invitación; las fotos están en memorias.html) -->
-    <section class="memorias-band" id="memorias" aria-labelledby="memorias-titulo">
-      <div class="container mb-inner">
-        <span class="mb-icon" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        </span>
-        <span class="label dark">Memorias</span>
-        <h2 class="title center" id="memorias-titulo">Momentos que <em>atesoramos</em></h2>
-        <p class="sub-note">Cultos, alabanza, encuentros y una familia que crece unida. Así se vive la fe en el Tabernáculo.</p>
-        <a class="btn btn-gold mb-btn" href="memorias.html">Ver galería <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-      </div>
-    </section>
-
-
-    <!-- PRIMERA VEZ -->
-    <section class="section newhere" id="nuevo">
-      <div class="container two-col top">
-
-        <div>
-          <span class="label dark">Bienvenido a casa</span>
-
-          <h2 class="title">¿Primera vez<br><em>con nosotros?</em></h2>
-
-          <div class="prose">
-            <p>
-              ¡Hola y bienvenido! Aquí encontrarás personas que aman a Dios, un equipo pastoral cercano y una congregación que te recibirá con los brazos abiertos. Vení tal como sos.
-            </p>
-          </div>
-
-          <details class="nh-faq">
-            <summary>¿Cómo debo venir vestido?</summary>
-            <p>
-              Vení con la ropa con la que te sintás cómodo, procurando vestir con respeto. Nos reunimos en un momento de intimidad con Dios y deseamos honrarlo también con nuestra actitud y presentación.
-            </p>
-          </details>
-
-          <a class="btn btn-gold nh-plan" href="visita.html">Planificá tu visita</a>
-
-          <a class="nh-more" href="preguntas.html">
-            ¿Tenés más dudas? <strong>Ver preguntas frecuentes</strong>
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-
-
-        <ol class="nh-steps" aria-label="Tu primera visita en tres pasos">
-
-          <li>
-            <span class="nh-num" aria-hidden="true">1</span>
-            <div>
-              <h3>Elegí una reunión</h3>
-              <p>Revisá los días y horarios en que nos reunimos durante la semana.</p>
-              <a href="#agenda">Ver reuniones</a>
-            </div>
-          </li>
-
-          <li>
-            <span class="nh-num" aria-hidden="true">2</span>
-            <div>
-              <h3>Consultá cómo llegar</h3>
-              <p>Abrí la ubicación en Google Maps o buscala en Waze.</p>
-              <a href="#ubicaciones">Ver ubicación</a>
-            </div>
-          </li>
-
-          <li>
-            <span class="nh-num" aria-hidden="true">3</span>
-            <div>
-              <h3>Escribinos</h3>
-              <p>Los pastores pueden ayudarte con cualquier consulta antes de llegar.</p>
-              <a href="#contacto">Hablar con un pastor</a>
-            </div>
-          </li>
-
-        </ol>
-
-      </div>
-    </section>
-
-
-    <!-- VERSÍCULO DE LA SEMANA (se actualiza con versiculo.json) -->
-    <section class="verse-band is-loading" id="versiculo" aria-label="Versículo de la semana">
-      <div class="container">
-        <span class="verse-kicker">Versículo de la semana</span>
-        <blockquote class="verse-text" id="verse-text">Yo me alegré con los que me decían: A la casa de Jehová iremos.</blockquote>
-        <cite class="verse-ref" id="verse-ref">Salmos 122:1</cite>
-        <p class="verse-meta">
-          <span class="verse-version" id="verse-version">Reina-Valera 1960</span>
-          <button class="verse-share" id="verse-share" type="button">
+    <!-- 5 · VERSÍCULO DE LA SEMANA (versiculo.json) -->
+    <section class="verse is-loading" id="versiculo" aria-labelledby="verse-h">
+      <div class="wrap">
+        <h2 id="verse-h" class="t-label">Versículo de la semana</h2>
+        <blockquote class="verse__text" id="verse-text">Yo me alegré con los que me decían: A la casa de Jehová iremos.</blockquote>
+        <div class="verse__meta">
+          <cite class="verse__ref" id="verse-ref">Salmos 122:1</cite>
+          <span class="verse__version" id="verse-version">Reina-Valera 1960</span>
+          <button class="btn btn--line-light btn--sm" id="verse-share" type="button">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
             <span>Compartir versículo</span>
           </button>
-        </p>
+        </div>
       </div>
     </section>
 
 
-    <!-- UBICACIONES (pestañas con portada.js; sin JavaScript se ven las dos sedes) -->
-    <section class="section locations" id="ubicaciones">
-      <div class="container">
+    <!-- 6 · PRIMERA VEZ -->
+    <section class="first" id="nuevo" aria-labelledby="first-h">
+      <div class="wrap first__grid">
+        <div class="first__copy">
+          <h2 id="first-h" class="t-h2">¿Primera vez con nosotros?</h2>
+          <p class="t-lead">¡Hola y bienvenido! Aquí encontrarás personas que aman a Dios, un equipo pastoral cercano y una congregación que te recibirá con los brazos abiertos. Vení tal como sos.</p>
 
-        <header class="sec-head">
-          <span class="label dark">Cómo encontrarnos</span>
-          <h2 class="title center">Nuestras <em>ubicaciones</em></h2>
-        </header>
+          <ol class="steps">
+            <li>
+              <span class="steps__n">1</span>
+              <div><h3>Elegí una reunión</h3><p>Revisá los días y horarios en que nos reunimos durante la semana.</p><a class="link" href="#agenda">Ver reuniones <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </li>
+            <li>
+              <span class="steps__n">2</span>
+              <div><h3>Consultá cómo llegar</h3><p>Abrí la ubicación en Google Maps o buscala en Waze.</p><a class="link" href="#ubicaciones">Ver ubicación <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </li>
+            <li>
+              <span class="steps__n">3</span>
+              <div><h3>Escribinos</h3><p>Los pastores pueden ayudarte con cualquier consulta antes de llegar.</p><a class="link" href="#contacto">Hablar con un pastor <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </li>
+          </ol>
 
-        <div class="loc-tabs" role="tablist" aria-label="Elegí una sede" hidden>
-          <button class="loc-tab" type="button" role="tab" id="tab-nueva" aria-controls="sede-nueva" aria-selected="true">
-            Nueva sede <small>Reuniones</small>
-          </button>
-          <button class="loc-tab" type="button" role="tab" id="tab-antigua" aria-controls="sede-antigua" aria-selected="false" tabindex="-1">
-            Antigua sede <small>Consultas y reservas</small>
-          </button>
-        </div>
+          <details class="ask">
+            <summary>¿Cómo debo venir vestido?</summary>
+            <p>Vení con la ropa con la que te sintás cómodo, procurando vestir con respeto. Nos reunimos en un momento de intimidad con Dios y deseamos honrarlo también con nuestra actitud y presentación.</p>
+          </details>
 
-        <div class="loc-panels">
-
-          <div class="location-card loc-panel" id="sede-nueva" role="tabpanel" aria-labelledby="tab-nueva">
-            <div class="loc-info">
-              <span class="location-number">01</span>
-              <h3>Nueva sede · Paquera</h3>
-
-              <p class="loc-badge">Aquí se realizan todas nuestras reuniones</p>
-
-              <p class="address-label">Ubicación</p>
-              <p class="address-pending">
-                Nueva sede del Centro Cristiano Tabernáculo de Adoración, Paquera, Puntarenas, Costa Rica.
-              </p>
-
-              <div class="location-actions">
-                <a class="btn btn-navy"
-                   href="https://maps.app.goo.gl/1FFF9h1yUEk9TKFH7"
-                   target="_blank" rel="noopener noreferrer"
-                   aria-label="Abrir en Google Maps: nueva sede">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
-                  Abrir en Google Maps ↗
-                </a>
-
-                <a class="btn btn-waze"
-                   href="https://waze.com/ul?ll=9.8129891,-84.9365265&amp;navigate=yes"
-                   target="_blank" rel="noopener noreferrer"
-                   aria-label="Ir con Waze: nueva sede">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nav"/></svg>
-                  Ir con Waze ↗
-                </a>
-              </div>
-            </div>
-
-            <div class="map-embed">
-              <iframe title="Mapa de la nueva sede"
-                      src="https://www.google.com/maps?q=9.8129891,-84.9365265&amp;hl=es&amp;z=17&amp;output=embed"
-                      loading="lazy"
-                      referrerpolicy="no-referrer-when-downgrade"
-                      allowfullscreen></iframe>
-            </div>
-          </div>
-
-
-          <div class="location-card loc-panel" id="sede-antigua" role="tabpanel" aria-labelledby="tab-antigua">
-            <div class="loc-info">
-              <span class="location-number">02</span>
-              <h3>Antigua sede</h3>
-
-              <p class="loc-badge muted">Disponible para consultas y reservaciones</p>
-
-              <p class="address-label">Ubicación</p>
-              <p class="address-pending">
-                Antigua sede del Centro Cristiano Tabernáculo de Adoración, Paquera, Puntarenas, Costa Rica.
-              </p>
-
-              <div class="location-actions">
-                <a class="btn btn-navy"
-                   href="https://maps.app.goo.gl/YrNSQynUugQfBkUW6"
-                   target="_blank" rel="noopener noreferrer"
-                   aria-label="Abrir en Google Maps: antigua sede">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
-                  Abrir en Google Maps ↗
-                </a>
-
-                <a class="btn btn-waze"
-                   href="https://waze.com/ul?ll=9.8148617,-84.9328948&amp;navigate=yes"
-                   target="_blank" rel="noopener noreferrer"
-                   aria-label="Ir con Waze: antigua sede">
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nav"/></svg>
-                  Ir con Waze ↗
-                </a>
-              </div>
-            </div>
-
-            <div class="map-embed">
-              <iframe title="Mapa de la antigua sede"
-                      src="https://www.google.com/maps?q=9.8148617,-84.9328948&amp;hl=es&amp;z=17&amp;output=embed"
-                      loading="lazy"
-                      referrerpolicy="no-referrer-when-downgrade"
-                      allowfullscreen></iframe>
-            </div>
-          </div>
-
-        </div>
-
-        <p class="map-disclaimer">
-          <strong>Google Maps</strong> te muestra el lugar en el mapa; <strong>Waze</strong> abre la navegación paso a paso hasta la sede elegida.
-        </p>
-
-        <div class="reserve-card">
-          <span class="reserve-icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
-          <div class="reserve-copy">
-            <span class="label dark">Reservación de espacios</span>
-            <h3>Un espacio para tus actividades</h3>
-            <p>
-              Ambos templos pueden solicitarse para fiestas, cumpleaños, bodas, reuniones gerenciales y otros encuentros. Toda reservación está sujeta a disponibilidad, autorización previa y las normas que establezca la iglesia.
-            </p>
-          </div>
-          <div class="reserve-actions">
-            <a class="btn btn-gold" href="reservar.html">Solicitar reservación</a>
-            <a class="reserve-call" href="#contacto">o hablá con los pastores</a>
+          <div class="first__actions">
+            <a class="btn btn--blue" href="visita.html">Planificá tu visita</a>
+            <a class="link" href="preguntas.html">Ver preguntas frecuentes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
 
+        <figure class="first__photo">
+          <img src="fotos/memorias/mujeres-4.jpg" alt="Dos hermanas se abrazan durante una celebración de la iglesia" width="900" height="1200" loading="lazy">
+        </figure>
       </div>
     </section>
 
 
-    <!-- DONACIONES -->
-    <section class="section donations" id="donaciones">
-      <div class="container">
-
-        <header class="sec-head">
-          <span class="label dark">Generosidad y servicio</span>
-          <h2 class="title center">Donaciones para <em>seguir construyendo</em></h2>
-
-          <p class="sub-note wide">
-            Las donaciones se destinan a proyectos y necesidades de la iglesia, incluyendo construcción, mantenimiento, alimentación, servicios básicos y otras iniciativas de servicio a la comunidad.
-          </p>
-        </header>
-
-        <div class="donation-sinpe">
-          <div class="donation-symbol" aria-hidden="true">₡</div>
-
-          <div>
-            <span class="donation-eyebrow">SINPE Móvil de la iglesia</span>
-            <strong class="sinpe-number">8678-2826</strong>
-            <button class="copy-button copy-button-sinpe" type="button"
-                    data-copy="86782826"
-                    aria-label="Copiar número de SINPE Móvil: 8678-2826">
-              Copiar número
-            </button>
-          </div>
-
-          <a class="btn btn-outline-light don-bank-btn" href="donar.html">Ver cuentas bancarias</a>
+    <!-- 7 · PASTORES Y CONTACTO -->
+    <section class="pastors" id="contacto" aria-labelledby="pastores">
+      <div class="wrap">
+        <div class="pastors__head">
+          <h2 id="pastores" class="t-h2">Nuestros pastores y contacto</h2>
+          <p>Para consultas, oración, información sobre las reuniones o reservaciones de los templos, comunicate con nuestros pastores.</p>
         </div>
 
-        <a class="don-proy" href="anuncios.html#proyectos">
-          <span class="don-proy-dot" aria-hidden="true"></span>
-          <span><strong>¿Qué estamos construyendo?</strong> Mirá los proyectos en proceso</span>
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-
-
-        <p class="donation-disclaimer">
-          Gracias por tu generosidad y fidelidad. Te recomendamos verificar los datos y confirmar cualquier consulta directamente con los pastores antes de realizar una transferencia.
-        </p>
-
-      </div>
-    </section>
-
-
-    <!-- PASTORES Y CONTACTO -->
-    <section class="section pastors contact-pastors" id="contacto">
-      <div class="container">
-
-        <header class="sec-head" id="pastores">
-          <span class="label light">Estamos para servirte</span>
-          <h2 class="title center light">Nuestros pastores y <em>contacto</em></h2>
-          <p class="sub-note light">
-            Para consultas, oración, información sobre las reuniones o reservaciones de los templos, comunicate con nuestros pastores.
-          </p>
-        </header>
-
-        <div class="pastor-grid">
-
+        <div class="pastors__grid">
           <article class="pastor">
-            <span class="ph big">
-              <i>GQ</i>
-              <img src="pastores/gabriel.jpg"
-                   alt="Gabriel Quirós Leal"
-                   onerror="this.remove()">
-            </span>
-
+            <span class="pastor__ph"><i>GQ</i><img src="pastores/gabriel.jpg" alt="Gabriel Quirós Leal" onerror="this.remove()"></span>
             <h3>Gabriel Quirós Leal</h3>
-            <span class="pastor-role">Pastor</span>
-
-            <p class="pastor-bio">Contactalo para consultas, oración o la reservación de los templos.</p>
-
-            <div class="pastor-actions">
-              <a class="pastor-btn pastor-btn-line" href="tel:+50688302005">Llamar</a>
-              <a class="pastor-btn pastor-btn-gold"
-                 href="https://wa.me/50688302005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20iglesia."
-                 target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <p class="pastor__role">Pastor</p>
+            <p class="pastor__num">+506 8830 2005</p>
+            <div class="pastor__actions">
+              <a class="btn btn--line" href="tel:+50688302005"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Llamar</a>
+              <a class="btn btn--blue" href="https://wa.me/50688302005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20iglesia." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message"/></svg>WhatsApp</a>
             </div>
-
-            <span class="pastor-num">+506 8830 2005</span>
           </article>
 
           <article class="pastor">
-            <span class="ph big">
-              <i>DV</i>
-              <img src="pastores/danixa.jpg"
-                   alt="Danixa Villalobos Gutiérrez"
-                   onerror="this.remove()">
-            </span>
-
+            <span class="pastor__ph"><i>DV</i><img src="pastores/danixa.jpg" alt="Danixa Villalobos Gutiérrez" onerror="this.remove()"></span>
             <h3>Danixa Villalobos Gutiérrez</h3>
-            <span class="pastor-role">Pastora</span>
-
-            <p class="pastor-bio">Contactala para consultas, oración o la reservación de los templos.</p>
-
-            <div class="pastor-actions">
-              <a class="pastor-btn pastor-btn-line" href="tel:+50687572168">Llamar</a>
-              <a class="pastor-btn pastor-btn-gold"
-                 href="https://wa.me/50687572168?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20iglesia."
-                 target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <p class="pastor__role">Pastora</p>
+            <p class="pastor__num">+506 8757 2168</p>
+            <div class="pastor__actions">
+              <a class="btn btn--line" href="tel:+50687572168"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Llamar</a>
+              <a class="btn btn--blue" href="https://wa.me/50687572168?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20iglesia." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message"/></svg>WhatsApp</a>
             </div>
-
-            <span class="pastor-num">+506 8757 2168</span>
           </article>
 
+          <ul class="channels">
+            <li><a href="mailto:tabernaculodeadoracion1952@gmail.com"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span><small>Correo</small>tabernaculodeadoracion1952<wbr>@gmail.com</span></a></li>
+            <li><a href="https://www.facebook.com/share/1DuQMBURgQ/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg><span><small>Facebook</small>Ccta Paquera</span></a></li>
+            <li><a href="https://www.instagram.com/tabernaculodeadoracion1" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span><small>Instagram</small>@tabernaculodeadoracion1</span></a></li>
+          </ul>
         </div>
+      </div>
+    </section>
 
-        <!-- Video de los pastores: pegá el link de YouTube (o la ruta de un .mp4) en data-video y aparece solo -->
-        <div class="pastor-video" id="video-pastores" data-video="" hidden>
-          <span class="pv-kicker">Un mensaje para vos</span>
-          <h3 class="pv-title">Conocé a nuestros pastores</h3>
-          <div class="pv-frame" id="video-pastores-frame"></div>
-        </div>
 
-        <!-- Otros canales de la iglesia -->
-        <div class="channels">
-          <p class="channels-title">También podés encontrarnos en</p>
-
-          <div class="channels-grid">
-            <a class="channel" href="mailto:tabernaculodeadoracion1952@gmail.com">
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-              <span><small>Correo</small>tabernaculodeadoracion1952<wbr>@gmail.com</span>
-            </a>
-
-            <a class="channel" href="https://www.facebook.com/share/1DuQMBURgQ/"
-               target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>
-              <span><small>Facebook</small>Ccta Paquera ↗</span>
-            </a>
-
-            <a class="channel" href="https://www.instagram.com/tabernaculodeadoracion1?cplk=bXNycDRzZTFvM3R6"
-               target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
-              <span><small>Instagram</small>@tabernaculodeadoracion1 ↗</span>
-            </a>
-
-            <a class="channel" href="#ubicaciones">
-              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-              <span><small>Ubicación</small>Paquera, Puntarenas, Costa Rica</span>
-            </a>
+    <!-- 8 · DONACIONES -->
+    <section class="give" id="donaciones" aria-labelledby="give-h">
+      <div class="wrap give__grid">
+        <div class="give__copy">
+          <h2 id="give-h" class="t-h2">Donaciones para seguir construyendo</h2>
+          <p>Las donaciones se destinan a proyectos y necesidades de la iglesia, incluyendo construcción, mantenimiento, alimentación, servicios básicos y otras iniciativas de servicio a la comunidad.</p>
+          <div class="give__links">
+            <a class="link" href="donar.html">Ver cuentas bancarias <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link" href="anuncios.html#proyectos">Mirá los proyectos en proceso <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
 
+        <div class="ticket">
+          <p class="ticket__label">SINPE Móvil de la iglesia</p>
+          <p class="ticket__num" id="sinpe-num">8678-2826</p>
+          <button class="btn btn--sun ticket__copy" type="button" data-copy="86782826">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>Copiar número</span>
+          </button>
+          <p class="ticket__note">Gracias por tu generosidad y fidelidad. Te recomendamos verificar los datos y confirmar cualquier consulta directamente con los pastores antes de realizar una transferencia.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 9 · UBICACIONES -->
+    <section class="places" id="ubicaciones" aria-labelledby="places-h">
+      <div class="wrap">
+        <h2 id="places-h" class="t-h2">Nuestras ubicaciones</h2>
+        <div class="places__grid">
+          <article class="place-card">
+            <figure><img src="fotos/hero-4.jpg?v=1" alt="El templo de la nueva sede lleno durante un culto" width="1600" height="1200" loading="lazy"></figure>
+            <div class="place-card__body">
+              <h3>Nueva sede · Paquera</h3>
+              <p>Aquí se realizan todas nuestras reuniones</p>
+              <div class="place-card__actions">
+                <a class="btn btn--blue btn--sm" href="https://waze.com/ul?ll=9.8129891,-84.9365265&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Ir con Waze</a>
+                <a class="btn btn--line btn--sm" href="https://maps.app.goo.gl/1FFF9h1yUEk9TKFH7" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+              </div>
+            </div>
+          </article>
+          <article class="place-card">
+            <figure><img src="fotos/hero-5.jpg?v=1" alt="Una actividad de la iglesia en el salón de la antigua sede" width="1280" height="960" loading="lazy"></figure>
+            <div class="place-card__body">
+              <h3>Antigua sede</h3>
+              <p>Disponible para consultas y reservaciones</p>
+              <div class="place-card__actions">
+                <a class="btn btn--blue btn--sm" href="https://waze.com/ul?ll=9.8148617,-84.9328948&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Ir con Waze</a>
+                <a class="btn btn--line btn--sm" href="https://maps.app.goo.gl/YrNSQynUugQfBkUW6" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="places__reserve">Ambos templos pueden solicitarse para fiestas, cumpleaños, bodas, reuniones gerenciales y otros encuentros. <a class="link" href="reservar.html">Solicitar reservación <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </section>
+
+
+    <!-- 10 · CIERRE -->
+    <section class="close" aria-labelledby="close-h">
+      <figure class="close__photo">
+        <img src="fotos/hero-3.jpg?v=3" alt="La familia de la iglesia reunida frente a la plataforma del templo" width="1920" height="1440" loading="lazy">
+      </figure>
+      <div class="wrap close__copy">
+        <h2 id="close-h" class="close__title">Te esperamos</h2>
+        <p>Vení tal como sos.</p>
+        <a class="btn btn--sun" href="visita.html">Planificá tu visita</a>
       </div>
     </section>
 
   </main>
 
 
-  <!-- PIE DE PÁGINA -->
-  <footer class="footer">
-    <div class="container footer-grid">
-
-      <div class="f-brand">
-        <img src="logo-iglesia.jpg" alt="" class="brand-logo" width="384" height="384" loading="lazy">
-
-        <p>
-          <strong>
-            Centro Cristiano<br>
-            Tabernáculo de Adoración
-          </strong>
-        </p>
-
-        <p class="motto">La iglesia para la familia.</p>
-      </div>
-
-
-      <div>
-        <h4>Quiénes somos</h4>
-
-        <ul>
-          <li><a href="#nosotros">Quiénes somos</a></li>
-          <li><a href="nosotros.html">Historia y creencias</a></li>
-          <li><a href="#pastores">Nuestros pastores</a></li>
-          <li><a href="visita.html">Planificá tu visita</a></li>
-          <li><a href="preguntas.html">Preguntas frecuentes</a></li>
-        </ul>
-      </div>
-
-
-      <div>
-        <h4>Visitanos</h4>
-
-        <ul>
-          <li><a href="#agenda">Reuniones</a></li>
-          <li><a href="anuncios.html">Anuncios y proyectos</a></li>
-          <li><a href="memorias.html">Memorias</a></li>
-          <li><a href="#ubicaciones">Ubicaciones y reservas</a></li>
-          <li><a href="#donaciones">Donaciones</a></li>
-        </ul>
-      </div>
-
-
-      <div class="f-contact">
-        <h4>Contacto</h4>
-
-        <p>Paquera, Puntarenas<br>Costa Rica</p>
-
-        <div class="social">
-          <a href="https://www.facebook.com/share/1DuQMBURgQ/"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg></a>
-
-          <a href="https://www.instagram.com/tabernaculodeadoracion1?cplk=bXNycDRzZTFvM3R6"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></a>
-
-          <a href="mailto:tabernaculodeadoracion1952@gmail.com"
-             aria-label="Correo electrónico"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div>
+          <h2 class="foot__h">Quiénes somos</h2>
+          <ul>
+            <li><a href="nosotros.html">Historia y creencias</a></li>
+            <li><a href="#pastores">Nuestros pastores</a></li>
+            <li><a href="visita.html">Planificá tu visita</a></li>
+            <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+          </ul>
         </div>
-
-        <a class="f-app" href="#" data-instalar hidden><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></svg><span>Instalar la app</span></a>
+        <div>
+          <h2 class="foot__h">Visitanos</h2>
+          <ul>
+            <li><a href="#agenda">Reuniones</a></li>
+            <li><a href="anuncios.html">Anuncios y proyectos</a></li>
+            <li><a href="memorias.html">Memorias</a></li>
+            <li><a href="#ubicaciones">Ubicaciones y reservas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot__h">Contacto</h2>
+          <ul>
+            <li><a href="mailto:tabernaculodeadoracion1952@gmail.com">Correo electrónico</a></li>
+            <li><a href="https://www.facebook.com/share/1DuQMBURgQ/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.instagram.com/tabernaculodeadoracion1" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="#" data-instalar hidden>Instalar la app</a></li>
+          </ul>
+        </div>
       </div>
-
-    </div>
-
-    <div class="container footer-bottom">
-      <span>
-        © <span id="year"></span> Centro Cristiano Tabernáculo de Adoración. Todos los derechos reservados.
-      </span>
+      <p class="foot__name" aria-hidden="true">Tabernáculo</p>
+      <p class="foot__legal">© <span id="year"></span> Centro Cristiano Tabernáculo de Adoración. Todos los derechos reservados.</p>
     </div>
   </footer>
 
-
-  <a class="to-top" id="to-top" href="#inicio" aria-label="Volver arriba"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a>
-
-
   <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
 
-  <script src="script.js?v=14"></script>
-  <script src="extras.js?v=16" defer></script>
-  <script src="portada.js?v=4" defer></script>
-
-
+  <script src="inicio.js?v=1" defer></script>
+  <script src="extras.js?v=17" defer></script>
   <script src="app.js?v=3" defer></script>
-
 </body>
 </html>

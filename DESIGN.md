@@ -1,44 +1,51 @@
-# CCTA · Sistema de diseño "Golfo"
+# CCTA · Dirección de diseño "Rótulo y pizarra"
 
-Dirección visual del sitio del Centro Cristiano Tabernáculo de Adoración (Paquera, Puntarenas).
-Implementado en `diseno.css`, que se carga al final de cada página.
+Sitio del Centro Cristiano Tabernáculo de Adoración, Paquera, Puntarenas.
 
 ## Idea
-Una iglesia de familia en la costa del golfo de Nicoya. El protagonista son las **fotos reales** de la
-congregación; todo lo demás es sobrio para que ellas hablen. El color sale del **azul del logo** (#007dfe),
-no de un dorado decorativo.
+El sitio toma su lenguaje de dos cosas de Paquera:
+- los **rótulos pintados a mano** de los pueblos costarricenses, con mayúsculas condensadas, amarillo y cobalto;
+- la **pizarra de salidas del ferry**, con fichas que giran hasta mostrar la próxima reunión.
+
+Las fotos de la congregación llevan la página. El rótulo y la pizarra dan orden y carácter, nunca decoración vacía.
 
 ## Color
 | Rol | Valor | Uso |
 |---|---|---|
-| Azul (marca) | `#0061d5` | Botones, enlaces, el único campo de color fuerte (versículo). 5,7:1 sobre blanco |
-| Azul del logo | `#007dfe` | Solo superficies grandes |
-| Tinta | `#0c2340` | Texto, barra superior, franja de próxima reunión, pie |
-| Gris | `#556070` | Texto secundario |
-| Fondo alterno | `#f5f7fa` | Bandas que separan secciones |
-| Línea | `#e3e7ee` | Bordes y divisores |
-| Sol | `#ffbf3f` | Acento mínimo: punto de "próxima reunión", detalle del hero, botón copiar SINPE |
+| Cobalto | `#0a48e6` | Marca, enlaces, campos grandes (versículo, menú) |
+| Amarillo rótulo | `#ffd23f` | Botón principal, franja pintada, "próxima" |
+| Negro pizarra | `#0d0f14` | Pizarra de reuniones, boleto SINPE, pie |
+| Ficha | `#1b1f28` | Fondo de cada ficha de la pizarra |
+| Papel | `#f3f5fa` | Secciones alternas |
+| Tinta | `#0d1530` | Texto principal |
+| Gris | `#4c556b` | Texto secundario |
 
-## Tipografía
-- **Schibsted Grotesk** (400–800) para todo: una sola familia.
-- Títulos: 700–800, interlineado 0,98–1,08, tracking −0,035 a −0,045 em, en tipo oración.
-- Texto: 17 px, interlineado 1,6, máximo ~62 caracteres por línea.
-- Sin mayúsculas espaciadas, sin cursivas decorativas, sin palabra destacada en color.
+El amarillo nunca lleva texto blanco encima; siempre tinta.
+
+## Letras
+- **Big Shoulders Display** 800–900, en mayúsculas, interlineado 0.86–0.95: títulos, fichas, nombres.
+- **Atkinson Hyperlegible Next** 400/500/700: todo el texto de lectura y los botones. Pensada para que las personas mayores lean sin esfuerzo.
+- Cuerpo de 17–18 px como mínimo.
 
 ## Forma
-- Radios: 8 px (botones), 14 px (tarjetas chicas), 20 px (tarjetas grandes); 999 px solo en chips.
-- Bordes de 1 px en vez de sombras; sombra solo en menús desplegables.
-- Títulos de sección alineados a la izquierda, contenedor de 1200 px.
+- Radios pequeños (3–8 px), como letreros y boletos, no tarjetas redondeadas.
+- Sin vidrio, sin degradados en el texto, sin "etiquetas" encima de cada título.
+- Botones de al menos 48 px de alto.
 
 ## Movimiento
-- Curva de salida `cubic-bezier(.23,1,.32,1)`; nada de `ease-in` en la interfaz.
-- Botones y tarjetas se hunden al presionar (`scale(.97)`, 100 ms).
-- Hover solo con mouse (`@media (hover: hover)`), sin "levantar" tarjetas.
-- Submenú crece desde su botón (180 ms). Menú del celular entra en 200 ms.
-- Hero: fundido de fotos 900 ms y el texto entra por partes (0 / 70 / 140 ms): el único momento orquestado.
-- Aparición al bajar: 14 px, 500 ms, desfase 0 / 50 / 90 / 120 ms.
-- Con "reducir movimiento" se quitan los desplazamientos.
+Reglas tomadas de Emil Kowalski:
+- curvas que salen rápido (`cubic-bezier(.23,1,.32,1)`), nunca ease-in;
+- interfaz por debajo de 300 ms; la entrada de la portada puede llegar a 1 s;
+- al presionar, `scale(.97)`; hover solo en dispositivos con puntero;
+- solo se animan transform y opacity;
+- con "reducir movimiento" todo queda quieto y legible.
 
-## Qué evitar
-Dorado como color de marca, tarjetas idénticas con sombra gris, etiquetas en MAYÚSCULAS sobre cada título,
-números 01/02/03 que no son pasos, flechas "→" pegadas a los enlaces, todo centrado.
+Momentos especiales (Taste Skill):
+1. **Pizarra**: las fichas giran letra por letra al entrar en pantalla.
+2. **Resaltado de palabras** en "Quiénes somos" al hacer scroll.
+3. **Capítulos de fotos** en "Momentos que atesoramos".
+4. Acercamiento de la foto final con `animation-timeline: view()` donde el navegador lo soporte.
+
+## Archivos
+- Portada: `index.html`, `inicio.css`, `inicio.js`, `assets/moments/`.
+- Páginas internas: su CSS anterior más `diseno.css`, que aplica estos mismos colores y letras.

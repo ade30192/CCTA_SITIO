@@ -1,23 +1,24 @@
 /* =====================================================
-   CCTA · SISTEMA DE DISEÑO "GOLFO" (dic 2026)
-   Se carga al final en todas las páginas y redefine el aspecto
-   completo del sitio sin tocar el contenido ni los scripts.
-   Dirección completa en DESIGN.md.
+   CCTA · PÁGINAS INTERNAS EN EL MUNDO "RÓTULO Y PIZARRA" (dic 2026)
+   La portada usa inicio.css; estas páginas comparten sus colores,
+   letras y forma sobre el marcado anterior. Dirección en DESIGN.md.
    ===================================================== */
 
 :root {
   /* Color: el azul del logo, tinta profunda, blanco y un acento de sol */
-  --azul: #0061d5;          /* azul del logo, legible (5,7:1 sobre blanco) */
-  --azul-vivo: #007dfe;     /* azul exacto del logo, solo en superficies grandes */
-  --azul-hondo: #004aa6;    /* hover del azul */
-  --azul-50: #eef5ff;
-  --azul-100: #dbe9ff;
-  --tinta: #0c2340;
-  --tinta-2: #2a3a52;
-  --gris: #556070;
-  --linea: #e3e7ee;
-  --fondo-2: #f5f7fa;
-  --sol: #ffbf3f;
+  --azul: #0a48e6;          /* cobalto del logo (6,8:1 sobre blanco) */
+  --azul-vivo: #0a48e6;
+  --azul-hondo: #0839b8;
+  --azul-50: #eef2fe;
+  --azul-100: #d9e2fd;
+  --tinta: #0d1530;
+  --tinta-2: #2a3350;
+  --gris: #4c556b;
+  --linea: #dfe3ec;
+  --fondo-2: #f3f5fa;
+  --sol: #ffd23f;
+  --pizarra: #0d0f14;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
 
   /* Variables antiguas re-apuntadas al sistema nuevo */
   --navy: var(--tinta);
@@ -31,13 +32,13 @@
   --cream: var(--fondo-2);
   --bg: #ffffff;
   --line: var(--linea);
-  --head: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+  --head: "Atkinson Hyperlegible Next", "Segoe UI", Arial, sans-serif;
   --slab: var(--head);
 
   /* Forma y movimiento */
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 20px;
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 8px;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-in-out: cubic-bezier(.77, 0, .175, 1);
   --sombra: 0 1px 2px rgba(12, 35, 64, .06), 0 8px 24px rgba(12, 35, 64, .06);
@@ -136,12 +137,15 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 }
 
 .title {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   color: var(--tinta);
-  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -.035em;
+  font-family: var(--display);
+  font-size: clamp(42px, 5.6vw, 76px);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .title.light { color: #fff; }
@@ -1600,3 +1604,61 @@ body:not(:has(.site-head)) .masthead {
   .mainnav.open .nav-app { border-color: var(--azul-100); color: var(--azul); }
   .nav-list > li > a.active { box-shadow: none; }
 }
+
+
+/* =====================================================
+   18. MUNDO "RÓTULO Y PIZARRA" EN LAS PÁGINAS INTERNAS
+   ===================================================== */
+
+body { font-size: 18px; }
+
+h2, h3, .anx-proy-card h2, .mem-album-head h2, .visita-titulo h2, .faith-grid h3, .err-code {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: .005em;
+}
+
+.mem-album-head h2, .visita-titulo h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; line-height: 1; }
+.visita-titulo { font-family: var(--head); font-size: 1rem; text-transform: none; }
+.visita-titulo p { font-family: var(--head); text-transform: none; color: var(--gris); }
+.faith-grid h3 { font-size: 30px; font-weight: 800; line-height: 1; }
+
+.btn { border-width: 2px; font-weight: 700; }
+.btn-outline-navy { border-color: var(--tinta); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 -2px rgba(13, 21, 48, .18); }
+  .btn-outline-navy:hover { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+}
+
+/* Encabezado de las páginas internas: el mismo de la portada */
+body:not(:has(.site-head)) .masthead { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.brand-logo { width: 44px; height: 44px; }
+.brand-copy strong { font-family: var(--display); font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
+.brand-copy span { font-size: 15px; }
+.lang-bar { background: var(--pizarra); }
+.lang-switch button[aria-pressed="true"] { background: var(--sol); color: var(--tinta); }
+
+/* Pizarra y boletos */
+.donation-sinpe, .visita-cta-caja { background: var(--pizarra); }
+.donation-eyebrow { color: var(--azul); }
+.donation-sinpe .donation-eyebrow { color: var(--sol); }
+.sinpe-number { font-family: var(--display); font-weight: 900; font-size: clamp(52px, 6vw, 84px); line-height: .9; }
+.copy-button-sinpe { background: var(--sol); border-color: var(--sol); }
+.visita-cta-caja h2, .visita-cta-caja h3 { color: var(--sol); }
+
+.footer, .footer-bottom { background: var(--pizarra); }
+
+/* Etiquetas y números de la pizarra */
+.vd-hora, .account-type { color: var(--azul); }
+.iban, .bank-account { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: .02em; }
+.next-meeting { background: var(--pizarra); }
+.next-meeting-label { color: var(--sol); }
+
+.faith { background: var(--azul); }
+.faith .title.light { color: #fff; }
+.faith-grid article { border: 0; background: #fff; }
+.faith-grid h3 { color: var(--azul); }
+
+.sub-top-btn { white-space: nowrap; }
+@media (max-width: 420px) { .sub-top-btn { padding: 8px 12px; font-size: .85rem; } .brand-copy span { display: none; } }
+.rsv-intro h2, .rsv-form-wrap h2 { font-size: clamp(34px, 4vw, 48px); font-weight: 800; line-height: .95; }
