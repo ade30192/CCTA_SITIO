@@ -1,0 +1,13 @@
+{
+  "name": "Construimos Leal Ulloa S.A.",
+  "short_name": "Leal Ulloa",
+  "lang": "es-CR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#E7E6E1",
+  "theme_color": "#1E2124",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
