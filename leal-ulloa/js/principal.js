@@ -363,8 +363,13 @@
       lineas.push("", f.mensaje.value.trim());
 
       var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lineas.join("\n"));
-      window.open(url, "_blank", "noopener");
-      estado.textContent = "Abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 8740-4915.";
+      try { window.open(url, "_blank", "noopener"); } catch (err) { /* bloqueado: queda el enlace */ }
+      estado.textContent = "Su mensaje está listo. Si WhatsApp no se abrió solo: ";
+      var enlaceWa = crear("a", "enlace", "Abrir WhatsApp con el mensaje");
+      enlaceWa.href = url;
+      enlaceWa.target = "_blank";
+      enlaceWa.rel = "noopener";
+      estado.appendChild(enlaceWa);
     });
   }
 
