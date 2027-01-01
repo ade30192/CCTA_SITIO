@@ -5,7 +5,7 @@
    - Solo actúa sobre archivos del propio sitio; GitHub, Google, etc. pasan directo.
    ===================================================== */
 
-var VERSION = 'ccta-v17';
+var VERSION = 'ccta-v18';
 var BASICOS = [
   './', 'index.html', 'anuncios.html', 'donar.html', 'preguntas.html', 'nosotros.html', 'reservar.html', 'visita.html', 'memorias.html', '404.html',
   'inicio.css', 'inicio.js', 'assets/moments/moments.js', 'assets/moments/lib.js',
