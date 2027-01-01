@@ -1,0 +1,4 @@
+# La página 404 usa rutas de GitHub Pages (/CCTA_SITIO/...).
+# En Cloudflare el sitio está en la raíz: esto las lleva a su lugar.
+# GitHub Pages ignora este archivo.
+/CCTA_SITIO/* /:splat 302
